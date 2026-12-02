@@ -1,0 +1,19 @@
+from sklearn import datasets
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import  ConfusionMatrixDisplay
+from sklearn.svm import SVC
+import matplotlib.pyplot as plt
+digits=datasets.load_digits()
+X=digits.data
+y=digits.target
+# for i in range(10):
+#     plt.imshow(digits.images[i],cmap=plt.cm.grey_r)
+#     plt.show()
+X_train,X_test,y_train,y_test=train_test_split(X,y, test_size=0.2,stratify=y,random_state=42)
+print(X_train.shape,X_test.shape)
+mod=SVC()
+mod.fit(X_train,y_train)
+print(mod.score(X_train,y_train)*100)
+print(mod.score(X_test,y_test)*100)
+ConfusionMatrixDisplay.from_estimator(mod,X_test, y_test)
+plt.show()
